@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Exam Prep</string>
+    <string name="offline_title">You are offline</string>
+    <string name="offline_text">Connect to the internet to load your exams, theory and flashcards.</string>
+    <string name="retry">Try again</string>
+    <string name="choose_file">Choose course material</string>
+    <string name="reminder_channel">Daily study reminder</string>
+    <string name="reminder_title">Time for a quick study session</string>
+    <string name="reminder_text">One short lesson and your due flashcards keep your streak going.</string>
+    <string name="sc_quick">Quick round</string>
+    <string name="sc_quick_long">Start a quick 10-question round</string>
+    <string name="sc_cards">Flashcards</string>
+    <string name="sc_cards_long">Review due flashcards</string>
+    <string name="sc_theory">Continue theory</string>
+    <string name="sc_theory_long">Continue reading where you left off</string>
+</resources>

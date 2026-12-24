@@ -1,0 +1,10 @@
+{
+  "name": "eudora-exams",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/",
+    "dev": "../maildesk/node_modules/.bin/wrangler dev --local",
+    "migrate:local": "../maildesk/node_modules/.bin/wrangler d1 migrations apply eudora-exams --local"
+  }
+}

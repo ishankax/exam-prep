@@ -1,0 +1,121 @@
+/* Styles for lab-x2.js pages (theme tokens only). Motion: transform, opacity, stroke-dashoffset; off under reduced motion. */
+.x2-svg text { font-family: var(--font); }
+.x2-n rect { fill: var(--card); stroke: currentColor; stroke-width: 2; }
+.x2-n text { font-size: 10px; font-weight: 700; fill: var(--text); text-anchor: middle; }
+.x2-pill rect { fill: var(--card); stroke-width: 1.5; }
+.x2-pill text { font-size: 9.5px; font-weight: 800; text-anchor: middle; }
+.x2-pill.free rect { stroke: var(--ok); } .x2-pill.free text { fill: var(--ok); }
+.x2-pill.paid rect { stroke: var(--accent); } .x2-pill.paid text { fill: var(--accent); }
+.x2-ax { font-size: 9.5px; font-weight: 700; fill: var(--muted); }
+.x2-st { font-size: 11px; font-weight: 800; fill: var(--text); }
+.x2-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.x2-q { margin: 4px 0 0; }
+.x2-fb .btn { margin-top: 4px; }
+
+/* 1. Data transfer map */
+.x2-path { cursor: pointer; }
+.x2-path .x2-hit { fill: none; stroke: transparent; stroke-width: 18; }
+.x2-path .wire { transition: stroke-width .2s, opacity .2s; }
+.x2-path.free .wire { stroke: var(--ok); }
+.x2-path.paid .wire { stroke: var(--accent); stroke-dasharray: 5 4; }
+.x2-path .pkt { display: none; }
+.x2-path.on .pkt { display: inline; stroke: var(--brand); }
+.x2-path.on .wire { stroke-width: 3.5; opacity: 1; }
+.x2-path.on .x2-pill rect { stroke-width: 2.5; fill: var(--bg-2); }
+.x2-path:hover .wire { opacity: 1; }
+.x2-dt .x2-n { pointer-events: none; }
+.lab-info .lab-pill { margin-left: 6px; }
+
+/* 2. Savings */
+.x2-sv .lab-bar-v small { display: block; margin-top: 2px; line-height: 1.35; }
+.x2-sv .lab-pill { margin-left: 4px; }
+.x2-svrow.off .lab-bar-l { color: var(--muted); }
+@media (min-width: 520px) { .x2-sv .lab-bar { grid-template-columns: 8.5em 1fr 16em; } }
+
+/* 3. Backup timeline */
+.x2-tl svg { touch-action: pan-y; cursor: ew-resize; }
+.x2-rl { font-size: 9.5px; font-weight: 700; fill: var(--text); }
+.x2-bar { fill: var(--ok); opacity: .8; }
+.x2-dot { fill: var(--ok); }
+.x2-row.off .x2-bar, .x2-row.off .x2-dot { fill: var(--muted); opacity: .45; }
+.x2-row.off .x2-rl { fill: var(--muted); }
+.x2-lost { fill: var(--bad); opacity: .08; }
+.x2-cut path { stroke: var(--bad); stroke-width: 2.5; }
+.x2-cut circle { fill: var(--bad); stroke: var(--card); stroke-width: 2; }
+.sg-log li.x2-na { background: var(--bg-2); color: var(--muted); }
+
+/* 4. Availability */
+.x2-chain { border: 2px dashed transparent; border-radius: 16px; transition: border-color .2s; margin: 6px 0; }
+.x2-chain.drop { border-color: var(--brand); }
+.x2-ab { fill: var(--card); stroke: currentColor; stroke-width: 2; }
+.x2-at { font-size: 9px; font-weight: 800; fill: var(--text); text-anchor: middle; }
+.x2-tiers { list-style: none; padding: 0; margin: 4px 0 10px; display: grid; gap: 6px; }
+.x2-tier { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding: 4px 4px 4px 12px; border-radius: 14px; background: var(--bg-2); }
+.x2-tier-n { display: inline-flex; align-items: center; gap: 6px; }
+.x2-step { display: inline-flex; align-items: center; gap: 2px; }
+.x2-step output { min-width: 5.2em; text-align: center; font-weight: 700; font-size: 14px; }
+.x2-step .btn.icon.sm { font-size: 20px; font-weight: 800; }
+.x2-nines tr.x2-on td { background: var(--brand-2); }
+.lab-stat.ok b { color: var(--ok); } .lab-stat.bad b { color: var(--bad); }
+
+/* 5. Placement */
+.x2-rack rect { fill: var(--bg-2); stroke: var(--line); stroke-width: 1.5; }
+.x2-rack.fail rect { stroke: var(--bad); stroke-width: 2.5; stroke-dasharray: 4 3; }
+.x2-failt { font-size: 9px; font-weight: 800; fill: var(--bad); }
+.x2-inst rect { fill: var(--cat-compute); }
+.x2-inst.down rect { fill: var(--bad); opacity: .35; }
+.x2-inst path { stroke: var(--bad); stroke-width: 2; stroke-linecap: round; }
+
+/* 6. Containers */
+.x2-task { transition: opacity .3s; }
+.x2-task.down { opacity: .45; }
+.x2-task.down rect { stroke-dasharray: 4 3; }
+.x2-role.on { stroke: var(--brand); stroke-width: 3; opacity: 1; }
+
+/* 8. Azure tree */
+.x2-treewrap { max-height: 60vh; overflow: auto; overscroll-behavior: contain; padding-right: 2px; }
+.lab .x2-tree { display: block; list-style: none; margin: 0; padding: 0 0 0 18px; position: relative; }
+.lab .x2-tree li { display: block; }
+.lab .x2-tree.x2-root { padding-left: 0; }
+.x2-tree li { position: relative; margin: 6px 0; }
+.x2-tree .x2-tree li::before { content: ""; position: absolute; left: -12px; top: 0; bottom: 50%; width: 10px; border-left: 2px solid var(--line); border-bottom: 2px solid var(--line); border-bottom-left-radius: 6px; }
+.x2-tree .x2-tree li > .x2-tn::before { content: none; }
+.x2-tn { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; width: 100%; min-height: 44px; padding: 6px 10px; text-align: left; border-radius: 12px; border: 2px solid var(--line); background: var(--card); color: var(--text); font: 600 14px var(--font); cursor: pointer; transition: border-color .2s, background-color .2s; }
+.x2-tn > svg { flex: none; color: var(--brand); }
+.x2-tn small { display: block; font-size: 11px; color: var(--muted); font-weight: 700; }
+.x2-tn b { display: block; line-height: 1.2; }
+.x2-tn[aria-pressed="true"] { border-color: var(--brand); background: var(--brand-2); }
+.x2-tn:focus-visible, .x2-path:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.x2-tn.k-res > svg { color: var(--cat-compute); } .x2-tn.k-rg > svg { color: var(--cat-storage); } .x2-tn.k-sub > svg { color: var(--cat-management); }
+.x2-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-left: auto; }
+.x2-badges .lab-pill { font-size: 11px; padding: 1px 8px; }
+.x2-inh { opacity: .8; font-weight: 700; }
+.x2-flash { animation: x2Flash .9s var(--lab-ease, ease) backwards; animation-delay: calc(var(--i, 0) * 60ms); }
+@keyframes x2Flash { 0% { transform: translateX(0); } 30% { transform: translateX(6px); } 100% { transform: translateX(0); } }
+.sg-log code { font-size: 12px; }
+
+/* 9. Kubernetes */
+.x2-knb { fill: var(--card); stroke: var(--line); stroke-width: 2; transition: stroke .3s; }
+.x2-kn.on .x2-knb { stroke: var(--ok); stroke-width: 3; }
+.x2-kn.no .x2-knb { stroke-dasharray: 5 4; }
+.x2-taint { fill: var(--accent); }
+.x2-cpu { fill: var(--bg-2); } .x2-cpu-u { fill: var(--muted); } .x2-cpu-p { fill: var(--brand); }
+.x2-why { font-size: 10px; font-weight: 800; fill: var(--text); }
+.x2-kn.no .x2-why { fill: var(--bad); } .x2-kn.on .x2-why { fill: var(--ok); }
+.x2-pod { transition: transform .6s var(--spring, ease); }
+.x2-pod circle { fill: var(--brand); stroke: var(--card); stroke-width: 2.5; }
+.x2-pod text { font-size: 9px; font-weight: 800; fill: var(--brand-ink); }
+.ks-pend { transition: opacity .3s; }
+.x2-yaml { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: var(--bg-2); font: 12px/1.45 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
+.x2-hp rect { fill: var(--bg-2); stroke: var(--line); stroke-width: 1.5; }
+.x2-hp .x2-hpf { fill: var(--brand); stroke: none; opacity: .8; }
+.x2-hp.off rect { opacity: .3; stroke-dasharray: 3 3; }
+.x2-tgt { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 4 3; }
+
+/* Shared entrance */
+.x2-pop { animation: labPop .4s var(--spring, ease) backwards; animation-delay: calc(var(--i, 0) * 60ms); transform-box: fill-box; transform-origin: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .x2-pop, .x2-flash, .x2-pod, .x2-task, .ks-pend, .x2-chain, .x2-tn, .x2-path .wire, .x2-knb { animation: none !important; transition: none !important; }
+  .x2-path .pkt { display: none !important; }
+}

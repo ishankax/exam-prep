@@ -1,0 +1,39 @@
+# exams.eudora.lk: Eudora Exam Prep (practice rounds, grading, flashcards). Static app in public/, API in src/worker.js.
+# Deploy with Maildesk's wrangler (no separate npm install; the disk is tight):
+#   set -a; . ../.secrets/cloudflare.env; set +a; ../maildesk/node_modules/.bin/wrangler deploy
+name = "eudora-exams"
+main = "src/worker.js"
+compatibility_date = "2026-11-17"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "exams.eudora.lk", custom_domain = true }]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[observability]
+enabled = true
+[observability.traces]
+enabled = true
+
+[ai]
+binding = "AI"
+remote = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "eudora-exams"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# Study notes are Markdown files imported as strings.
+[[rules]]
+type = "Text"
+globs = ["**/*.md"]
+fallthrough = true
+
+# Nightly AI re-check of 25 unchecked questions (19:30 UTC = 01:00 in Sri Lanka).
+[triggers]
+crons = ["30 19 * * *", "30 12 * * *"]

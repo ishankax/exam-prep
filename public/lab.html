@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Visual Lab</title>
+<meta name="robots" content="noindex">
+<!-- Standalone Visual Lab: no login, no API calls, relative URLs only (the Android app serves this from its bundled assets).
+     URL: lab.html#<page>[/<arg>]   e.g. lab.html#r53, lab.html#patterns/3, lab.html (hub)
+     Query: ?theme=<auto|light|dark|ocean|sunset|forest|midnight|sun>  ?dark=1 (dark theme unless another dark-style theme is set) -->
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./lab.css">
+<link rel="stylesheet" href="./lab-x1.css">
+<link rel="stylesheet" href="./lab-x2.css">
+<script>
+  // Theme before first paint (same data-theme attribute the app uses; "auto" removes it, "sun" = light by day, dark at night).
+  (function () {
+    var q = new URLSearchParams(location.search), t = q.get('theme') || '';
+    var ok = ['auto', 'light', 'dark', 'ocean', 'sunset', 'forest', 'midnight', 'sun'];
+    if (ok.indexOf(t) < 0) t = '';
+    if (t === 'sun') { var hr = new Date().getHours(); t = hr >= 6 && hr < 18 ? 'light' : 'dark'; }
+    // ocean, sunset and forest are light themes on the site, so a dark app gets the dark theme (midnight is already dark).
+    if (q.get('dark') === '1' && t !== 'midnight') t = 'dark';
+    if (t && t !== 'auto') document.documentElement.dataset.theme = t;
+  })();
+</script>
+</head>
+<body class="lab-standalone">
+<main id="app" tabindex="-1"><p class="muted" style="text-align:center;padding:40px 0">Loading the lab...</p></main>
+<script type="module">
+  import { viewLab } from './lab.js';
+
+  // Same logic as h() in app.js.
+  function h(tag, attrs = {}, ...kids) {
+    const el = tag === 'svg' || tag === 'circle' || tag === 'text' || tag === 'path' ? document.createElementNS('http://www.w3.org/2000/svg', tag) : document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+      else if (k === 'class') el.setAttribute('class', v);
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+    for (const c of kids.flat(Infinity)) if (c != null && c !== false) el.append(c instanceof Node ? c : String(c));
+    return el;
+  }
+
+  const main = document.getElementById('app');
+  const ctx = { api: null, h, me: null, standalone: true };
+  let token = 0;
+  async function render() {
+    const mine = ++token;
+    let sub = '';
+    try { sub = decodeURIComponent(location.hash.slice(1)); } catch { sub = ''; }
+    sub = sub.replace(/^\/?(lab\/?)?/, '').replace(/^hub$/, '');
+    try {
+      await viewLab(main, sub, ctx);
+    } catch (err) {
+      if (mine !== token) return;
+      console.error(err);
+      main.replaceChildren(h('p', { class: 'card' }, 'This lab page could not be shown.'));
+    }
+    if (mine !== token) return;
+    document.title = (main.querySelector('h1')?.textContent || 'Visual Lab') + (sub ? ' | Visual Lab' : '');
+    window.scrollTo(0, 0);
+    main.focus({ preventScroll: true });
+  }
+  addEventListener('hashchange', render);
+  render();
+</script>
+</body>
+</html>

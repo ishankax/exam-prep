@@ -1,0 +1,4 @@
+.claude/
+.wrangler/
+private/
+.dev.vars

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher shortcuts (long-press the app icon). targetPackage must equal the applicationId, so debug has its own copy. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="quick" android:enabled="true" android:icon="@drawable/ic_sc_quick"
+        android:shortcutShortLabel="@string/sc_quick" android:shortcutLongLabel="@string/sc_quick_long">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="lk.eudora.exams.debug" android:targetClass="lk.eudora.exams.MainActivity">
+            <extra android:name="go" android:value="quick" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="cards" android:enabled="true" android:icon="@drawable/ic_sc_cards"
+        android:shortcutShortLabel="@string/sc_cards" android:shortcutLongLabel="@string/sc_cards_long">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="lk.eudora.exams.debug" android:targetClass="lk.eudora.exams.MainActivity">
+            <extra android:name="go" android:value="cards" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="theory" android:enabled="true" android:icon="@drawable/ic_sc_theory"
+        android:shortcutShortLabel="@string/sc_theory" android:shortcutLongLabel="@string/sc_theory_long">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="lk.eudora.exams.debug" android:targetClass="lk.eudora.exams.MainActivity">
+            <extra android:name="go" android:value="theory" />
+        </intent>
+    </shortcut>
+</shortcuts>

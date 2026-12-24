@@ -1,0 +1,117 @@
+/* Styles for lab-x1.js pages (theme tokens only). Motion: transform, opacity and stroke-dashoffset; all off under reduced motion. */
+.x1 :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.x1-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.x1-svg { margin: 8px auto; overflow: visible; }
+.x1-svg text { font-family: var(--font); }
+.x1-lbl { font-size: 9.5px; font-weight: 700; fill: var(--text); text-anchor: middle; }
+.x1-sm { font-size: 8px; fill: var(--muted); }
+
+/* Nodes */
+.x1-n rect { fill: var(--card); stroke: currentColor; stroke-width: 2; }
+.x1-n text { font-size: 9px; font-weight: 800; fill: var(--text); text-anchor: middle; }
+.x1-n svg { color: currentColor; }
+.x1-in { transform-box: fill-box; transform-origin: center; transition: opacity .3s; }
+.x1-n.dim { opacity: .32; }
+.x1-n.on rect { stroke-width: 3.5; fill: color-mix(in srgb, currentColor 14%, var(--card)); }
+.x1-n.on .x1-in { animation: x1-pop .45s var(--ease, ease-out); }
+.x1-n.bad rect { stroke: var(--bad); stroke-width: 3; fill: var(--bad-bg); stroke-dasharray: 4 3; }
+.x1-n.bad .x1-in { opacity: .75; }
+.x1-w { fill: none; stroke: var(--muted); stroke-width: 2; opacity: .75; }
+.x1-w.sync { stroke: var(--brand); stroke-width: 2.5; opacity: 1; }
+.x1-w.async { stroke-dasharray: 6 5; }
+.x1-w.attach { stroke-dasharray: 2 4; }
+.x1-w.read { stroke: var(--accent); stroke-dasharray: 5 4; }
+.x1-w.x1-path { stroke: var(--brand); stroke-dasharray: 5 5; }
+.sw.x1-sw-w { background: var(--brand); } .sw.x1-sw-r { background: var(--accent); } .sw.x1-sw-a { background: var(--muted); }
+.sw.x1-sw-ok { background: var(--ok); } .sw.x1-sw-bad { background: var(--bad); }
+.sw.x1-sw-m { background: var(--card); border: 2px solid var(--brand); } .sw.x1-sw-f { background: var(--bg-2); border: 2px dashed var(--muted); }
+
+/* Aurora */
+.x1-disk { fill: var(--bg-2); stroke: var(--cat-storage, var(--ok)); stroke-width: 1.5; }
+.x1-vol { fill: color-mix(in srgb, var(--cat-storage, var(--ok)) 8%, transparent); stroke: var(--cat-storage, var(--ok)); stroke-width: 2; stroke-dasharray: 6 4; }
+.x1-tl { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
+.x1-tl li { display: grid; gap: 4px; font-weight: 700; font-size: 14px; color: var(--muted); }
+.x1-tl li.on { color: var(--text); }
+.x1-tl i { display: block; width: var(--w); min-width: 24px; height: 12px; border-radius: 6px; background: var(--bg-2); overflow: hidden; }
+.x1-tl b { display: block; height: 100%; background: var(--brand); transform: scaleX(0); transform-origin: left; }
+.x1-tl b.done { transform: none; }
+
+/* DynamoDB */
+.x1-blk { transform-box: fill-box; animation: x1-fade .35s both; animation-delay: var(--d); }
+.x1-blk.r { fill: var(--brand); } .x1-blk.w { fill: var(--accent); }
+.x1-cell-b { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+.x1-cell-f { fill: var(--brand); transition: opacity .4s; }
+.x1-cell.hot .x1-cell-b { stroke: var(--bad); stroke-width: 3; }
+.x1-cell.hot .x1-cell-f { fill: var(--bad); }
+.x1-cell-t, .x1-hot-t { fill: var(--text); paint-order: stroke; stroke: var(--card); stroke-width: 3px; }
+.x1-hot-t { font-weight: 900; }
+
+/* SQS */
+.x1-q { fill: color-mix(in srgb, var(--cat-integration, var(--brand)) 6%, transparent); stroke: var(--cat-integration, var(--brand)); stroke-width: 2; }
+.x1-q.dlq { stroke: var(--bad); stroke-dasharray: 6 4; fill: color-mix(in srgb, var(--bad) 5%, transparent); }
+.x1-m rect { fill: var(--card); stroke: var(--brand); stroke-width: 2; }
+.x1-m.fl rect { fill: var(--bg-2); stroke: var(--muted); stroke-dasharray: 3 3; }
+.x1-m.fl { opacity: .7; }
+.x1-m.dup rect { stroke: var(--accent); }
+.x1-log { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; font-size: 14px; }
+.x1-log li { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border-radius: 12px; background: var(--bg-2); animation: x1-fade .3s both; }
+.x1-log li svg { flex: none; margin-top: 2px; color: var(--muted); }
+.x1-log li.ok svg { color: var(--ok); } .x1-log li.bad svg { color: var(--bad); }
+.x1-log li:not(:first-child) { opacity: .7; }
+
+/* Kinesis */
+.x1-lane { fill: var(--bg-2); stroke: var(--line); }
+.x1-flow { fill: none; stroke: var(--brand); stroke-width: 2.5; stroke-dasharray: 3 9; stroke-linecap: round; animation: x1-march 1s linear infinite; }
+.x1-flow.efo { stroke: var(--accent); }
+.x1-tank { fill: var(--bg-2); stroke: var(--cat-analytics, var(--brand)); stroke-width: 2; }
+.x1-fill { fill: color-mix(in srgb, var(--cat-analytics, var(--brand)) 45%, transparent); transform-box: fill-box; transform-origin: bottom; animation: x1-buffer 3.2s ease-in infinite; }
+
+/* Step Functions */
+.x1-st .x1-shape { fill: var(--card); stroke: var(--line); stroke-width: 2; transition: opacity .3s; }
+.x1-st.t-task .x1-shape { stroke: var(--cat-integration, var(--brand)); }
+.x1-st.t-choice .x1-shape { stroke: var(--accent); }
+.x1-st.t-wait .x1-shape { stroke: var(--muted); }
+.x1-st .x1-par { fill: transparent; stroke-dasharray: 6 4; }
+.x1-st .x1-catch { stroke: var(--warn); }
+.x1-st.on .x1-shape { stroke: var(--ok); stroke-width: 3.5; fill: var(--ok-bg); }
+.x1-st.bad .x1-shape { stroke: var(--bad); stroke-width: 3.5; fill: var(--bad-bg); }
+.x1-st.on, .x1-st.bad { transform-box: fill-box; transform-origin: center; animation: x1-pop .4s var(--ease, ease-out); }
+.x1-se { fill: var(--brand); } .x1-se.end { fill: var(--card); stroke: var(--brand); stroke-width: 3; }
+.x1-st.on .x1-se.end { fill: var(--ok); stroke: var(--ok); } .x1-st.bad .x1-se.end { fill: var(--bad); stroke: var(--bad); }
+.x1-sf-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; counter-reset: sf; }
+.x1-sf-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 6px 8px 6px 12px; border: 2px solid var(--line); border-radius: 14px; counter-increment: sf; }
+.x1-sf-n { flex: 1 1 150px; } .x1-sf-n::before { content: counter(sf) ". "; font-weight: 800; color: var(--muted); }
+.x1-sf-b { display: flex; gap: 4px; margin-left: auto; }
+.x1-sf-list .lab-check { min-height: 44px; }
+
+/* API Gateway, quiz */
+.x1-feat { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
+.x1-feat li { display: flex; align-items: center; gap: 10px; min-height: 32px; }
+.x1-feat .lab-pill { min-width: 58px; justify-content: center; }
+.x1-q-p { font-weight: 800; font-size: 1.05rem; margin: 4px 0 10px; }
+.x1-opts .lab-opt span { display: inline-flex; align-items: center; }
+.x1-opts .lab-opt { display: flex; align-items: center; gap: 10px; min-height: 48px; }
+.lab-opt.x1-right { border-color: var(--ok); background: var(--ok-bg); }
+.lab-opt.x1-wrong { border-color: var(--bad); background: var(--bad-bg); }
+
+/* Steps (Cognito, packet tracer) */
+.x1-steps { padding-left: 0; list-style: none; margin: 10px 0 0; display: grid; gap: 6px; font-size: 14px; }
+.x1-steps li { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border-radius: 12px; border: 2px solid transparent; background: var(--bg-2); transition: opacity .3s; }
+.x1-steps li svg { flex: none; margin-top: 2px; }
+.x1-steps li.on { border-color: var(--brand); }
+.x1-steps li.k-ok svg { color: var(--ok); } .x1-steps li.k-bad svg { color: var(--bad); } .x1-steps li.k-bad.on { border-color: var(--bad); }
+.x1-band { fill: var(--bg-2); }
+.x1-band-t { font-size: 9px; fill: var(--muted); font-weight: 800; }
+
+@keyframes x1-pop { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes x1-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes x1-march { to { stroke-dashoffset: -12; } }
+@keyframes x1-buffer { 0% { transform: scaleY(.05); opacity: .6; } 85% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .x1 *, .x1 *::before { animation: none !important; transition: none !important; }
+  .x1-fill { transform: scaleY(.7); }
+}
+.x1 .lab-stat b { font-size: 1rem; }
+.x1-lbl { paint-order: stroke; stroke: var(--card); stroke-width: 3px; stroke-linejoin: round; }
+.x1-lbl[text-anchor="start"] { text-anchor: start; }

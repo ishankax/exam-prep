@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ep_primary">#8B85FF</color>
+    <color name="ep_bg">#0C0F1A</color>
+    <color name="ep_surface">#161B2E</color>
+    <color name="ep_ink">#E8EAF6</color>
+    <color name="ep_muted">#9AA1BD</color>
+</resources>
